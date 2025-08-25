@@ -1,0 +1,119 @@
+  body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+      font-family: "Poppins", sans-serif;
+  }
+
+  .calculator {
+      background: #222;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.4);
+      transform: scale(0.95);
+      animation: popIn 0.5s ease forwards;
+  }
+
+  @keyframes popIn {
+      from {
+          transform: scale(0.5);
+          opacity: 0;
+      }
+
+      to {
+          transform: scale(1);
+          opacity: 1;
+      }
+  }
+
+  #inputBox {
+      width: 90%;
+      height: 60px;
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+      text-align: right;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      background: #111;
+      color: #0f0;
+      letter-spacing: 1px;
+      animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+      from {
+          opacity: 0.5;
+      }
+
+      to {
+          opacity: 1;
+      }
+  }
+
+  .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 70px);
+      gap: 12px;
+  }
+
+  button {
+      height: 70px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      background: #333;
+      color: #fff;
+      transition: transform 0.15s ease, background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+  }
+
+  button:hover {
+      background: #555;
+      transform: scale(1.05);
+  }
+
+  button:active {
+      transform: scale(0.9);
+  }
+
+  /* Ripple animation */
+  button::after {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: 50%;
+      left: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%) scale(0);
+      border-radius: 50%;
+      transition: transform 0.4s ease;
+  }
+
+  button:active::after {
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0s;
+  }
+
+  .equal {
+      grid-column: span 2;
+      background: #ff9500;
+  }
+
+  .equal:hover {
+      background: #ffa733;
+  }
+
+  .clear {
+      background: #e74c3c;
+  }
+
+  .clear:hover {
+      background: #ff6b5a;
+  }
